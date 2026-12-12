@@ -1,531 +1,529 @@
-Experiment 1 – Identify Web Application Vulnerabilities
-Problem Statement: Identify vulnerabilities in a sample web application using DVWA.
+# EXPERIMENT 1 – SMART SECURITY SYSTEM
 
-Aim: Identify vulnerabilities in sample web applications.
+**Aim / Problem Statement:** A smart security system grants access only when both a valid ID card and biometric verification are available. Develop a model to determine whether access should be granted.
 
-Solution
+**Solution:**
+```python
+from sklearn.linear_model import Perceptron
 
-1. Install and configure DVWA
-sudo apt update
-sudo apt upgrade -y
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [0,0,0,1]
 
-sudo apt install apache2 -y
-sudo systemctl start apache2
-sudo systemctl enable apache2
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
 
-sudo apt install mariadb-server mariadb-client -y
-sudo systemctl start mariadb
-sudo systemctl enable mariadb
+print("Output:", model.predict(X))
+```
 
-sudo mysql_secure_installation
+---
 
-sudo apt install php php-mysqli php-gd php-xml php-mbstring php-curl php-zip libapache2-mod-php git unzip -y
+# EXPERIMENT 2 – WORKSHOP REGISTRATION
 
-cd /var/www/html
-sudo git clone https://github.com/digininja/DVWA.git
+**Aim / Problem Statement:** A student can attend a workshop if registered either online or offline. Determine eligibility.
 
-sudo chown -R www-data:www-data /var/www/html/DVWA
-sudo chmod -R 755 /var/www/html/DVWA
+**Solution:**
+```python
+from sklearn.linear_model import Perceptron
 
-cd /var/www/html/DVWA/config
-sudo cp config.inc.php.dist config.inc.php
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [0,1,1,1]
 
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
 
-2. Create database
-sudo mysql
+print("Output:", model.predict(X))
+```
 
+---
 
-CREATE DATABASE dvwa;
-CREATE USER 'dvwa'@'localhost' IDENTIFIED BY 'p@ssw0rd';
-GRANT ALL PRIVILEGES ON dvwa.* TO 'dvwa'@'localhost';
-FLUSH PRIVILEGE*****IT;
+# EXPERIMENT 3 – SMART LIGHTING SYSTEM
 
+**Aim / Problem Statement:** A light turns ON only when exactly one of two switches is ON. Simulate the system.
 
-3. Configure DVWA database
-sudo nano /var/www/html/DVWA/config/config.inc.php
+**Solution:**
+```python
+from sklearn.neural_network import MLPClassifier
 
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [0,1,1,0]
 
-Set these values:
-$_DVWA['db_server'] = '127.0.0.1';
-$_DVWA['db_database'] = 'dvwa';
-$_DVWA['db_user'] = 'dvwa';
-$_DVWA['db_password'] = 'p@ssw0rd';
+model = MLPClassifier(
+    hidden_layer_sizes=(4,),
+    activation='tanh',
+    solver='lbfgs',
+    max_iter=5000,
+    random_state=42
+)
 
+model.fit(X, y)
 
-4. Configure PHP
-sudo nano /etc/php/8.5/apache2/php.ini
+print("Output:", model.predict(X))
+```
 
+---
 
-Set:
-allow_url_include = On
-allow_url_fopen = On
+# EXPERIMENT 4 – STUDENT PERFORMANCE
 
+**Aim / Problem Statement:** Predict whether a student will pass based on study hours.
 
-sudo systemctl restart apache2
+**Solution:**
+```python
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
+X = [[1], [2], [3], [4], [5], [6]]
+y = [0,0,0,1,1,1]
 
-5. Database connectivity test
-sudo nano /var/www/html/test.php
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(4,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
 
+model.fit(X, y)
 
-<?php
-$conn = mysqli_connect("127.0.0.1","dvwa","p@ssw0rd","dvwa");
+print("Output:", model.predict(X))
+```
 
-if($conn){
-    echo "Connected";
-} else {
-    echo "Connection Failed";
-}
-?>
+---
 
+# EXPERIMENT 5 – EXAMINATION ELIGIBILITY
 
-Open:
-http://127.0.0.1/test.php
-http://127.0.0.1/DVWA
+**Aim / Problem Statement:** Predict examination eligibility using attendance percentage.
 
+**Solution:**
+```python
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-Click Create / Reset Database. Login using admin / password. Set DVWA Security to Low.
+X = [[50], [60], [70], [75], [80], [90]]
+y = [0,0,0,1,1,1]
 
-6. Vulnerability testing
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(4,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
 
-Open each module in DVWA and use the following inputs only in your local lab:
-Vulnerability	Input / Action
-SQL Injection	User ID: 1 and 1' OR '1'='1
-Reflected XSS	<script>alert('XSS')</script>
-Stored XSS	Name: Bob; Message: <script>alert('stored xss')</script>
-Command Injection	127.0.0.1
-File Inclusion	Open File1, then inspect the page parameter
-File Upload	Create and upload the PHP file below
-Brute Force	Username: admin; Password: password
-CSRF	Change password and restore it to password
-Weak Session IDs	Click Generate and inspect the cookie
-Blind SQL Injection	Compare 1' AND 1=1# and 1' AND 1=2#
-Authorization Bypass	Inspect the user ID parameter in the local lab
+model.fit(X, y)
 
-File Upload PHP file
-nano shell.php
+print("Output:", model.predict(X))
+```
 
+---
 
-<?php
-echo "<h1>File Upload Successfully!</h1>";
-echo "<p>This PHP file has been executed.</p>";
-?>
+# EXPERIMENT 6 – EMPLOYEE TRAINING
 
+**Aim / Problem Statement:** Predict employee training eligibility using performance score.
 
-The uploaded file URL in the experiment:
-http://127.0.0.1/DVWA/hackable/uploads/shell.php
+**Solution:**
+```python
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
+X = [[10], [20], [30], [40], [50], [60]]
+y = [0,0,0,1,1,1]
 
-EXP-1_SADL_70.pdf
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(
+        loss='perceptron',
+        max_iter=5000,
+        tol=None,
+        random_state=42
+    )
+)
 
-Experiment 2 – Threat Modelling Using STRIDE
-Problem Statement: Perform threat modelling for the DVWA web application.
+model.fit(X, y)
 
-Aim: Perform threat modelling for a web application DVWA.
+print("Output:", model.predict(X))
+```
 
-Solution
+---
 
-1. Identify important assets
-- Users
-- Login credentials
-- Database
-- Uploaded files
-2. Apply STRIDE to DVWA vulnerabilities
-STRIDE	Meaning	Example
-S – Spoofing	Pretending to be another user	Brute Force
-T – Tampering	Modifying data	SQL Injection
-R – Repudiation	Denying an action	Missing activity logs
-I – Information Disclosure	Exposing private data	SQL Injection
-D – Denial of Service	Making a service unavailable	Unlimited login attempts
-E – Elevation of Privilege	Gaining higher permissions	Authorization Bypass
+# EXPERIMENT 7 – RECRUITMENT SCREENING
 
-3. Practical steps
-1. Open DVWA and log in.
-2. Open Brute Force. Enter username admin and an incorrect password.
-3. Open SQL Injection. Enter User ID 1, then 1' OR '1'='1.
-4. Open File Upload and identify the upload vulnerability.
-5. Open Authorization Bypass and inspect the user ID parameter.
-6. Map each vulnerability to its STRIDE category.
-7. Record a suitable mitigation for each threat.
-4. Mitigation mapping
-Threat	Mitigation
-Spoofing	Strong passwords and MFA
-Tampering	Prepared statements
-Repudiation	Security logging
-Information Disclosure	Encryption and access control
-Denial of Service	Rate limiting
-Elevation of Privilege	Role-based access control
+**Aim / Problem Statement:** Predict candidate shortlisting using aptitude score.
 
-EXP2_SADL_70.pdf
+**Solution:**
+```python
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-Experiment 3 – Secure Input Validation and Sanitization
-Problem Statement: Implement secure input validation and sanitization to prevent SQL Injection and XSS.
+X = [[30], [40], [50], [60], [70], [80]]
+y = [0,0,0,1,1,1]
 
-Aim: Implement secure input validation and sanitization.
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(
+        loss='perceptron',
+        max_iter=5000,
+        tol=None,
+        random_state=42
+    )
+)
 
-Solution
+model.fit(X, y)
 
-1. Open the vulnerable PHP file
-cd /var/www/html/DVWA/vulnerabilities/xss_r/source
-sudo nano low.php
+print("Output:", model.predict(X))
+```
 
+---
 
-2. Use the following PHP code for input validation and sanitization
-<?php
-header("X-XSS-Protection: 1; mode=block");
+# EXPERIMENT 8 – IMAGE FEATURE EXTRACTION
 
-if (array_key_exists("name", $_GET) && $_GET['name'] != NULL) {
+**Aim / Problem Statement:** Apply a 3x3 filter on the given image matrix and display the convolution result.
 
-    $name = trim($_GET['name']);
+**Solution:**
+```python
+image = [
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+]
 
-    if (!preg_match("/^[A-Za-z ]{1,30}$/", $name)) {
-        $html .= "<pre>Invalid Input</pre>";
-    } else {
-        $safe_name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-        $html .= "<pre>Hello {$safe_name}</pre>";
-    }
-}
-?>
+filter = [
+    [1,1,1],
+    [1,1,1],
+    [1,1,1]
+]
 
+result = 0
 
-3. SQL Injection prevention using prepared statements
-<?php
-$conn = mysqli_connect("localhost", "root", "", "dvwa");
+for i in range(3):
+    for j in range(3):
+        result = result + image[i][j] * filter[i][j]
 
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+print("Convolution Output:", result)
+```
 
-if ($id !== false && $id !== null) {
+---
 
-    $stmt = mysqli_prepare(
-        $conn,
-        "SELECT first_name, last_name FROM users WHERE user_id = ?"
-    );
+# EXPERIMENT 9 – SALES FORECAST
 
-    mysqli_stmt_bind_param($stmt, "i", $id);
-    mysqli_stmt_execute($stmt);
+**Aim / Problem Statement:** Given the sequence 10,20,30,40,50 predict the next value.
 
-    $result = mysqli_stmt_get_result($stmt);
-}
-?>
+**Solution:**
+```python
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense
 
+data = np.array([10,20,30,40,50], dtype='float32') / 100
 
-4. Test inputs
-Valid input: Rahul Sharma
-Invalid input: <script>alert(1)</script>
+X = []
+y = []
 
+for i in range(3):
+    X.append(data[i:i+2])
+    y.append(data[i+2])
 
-EXP5_SADL_70 2.pdf
- EXP4_SADL_70.pdf
+X = np.array(X).reshape(3,2,1)
+y = np.array(y)
 
+model = Sequential([
+    SimpleRNN(8, input_shape=(2,1)),
+    Dense(1)
+])
 
-Experiment 4 – SQL Injection and XSS Prevention
-Problem Statement: Demonstrate SQL Injection and Cross-Site Scripting (XSS) prevention techniques.
+model.compile(optimizer='adam', loss='mse')
+model.fit(X, y, epochs=500, verbose=0)
 
-Aim: Demonstrate SQL Injection and Cross-Site Scripting (XSS) prevention techniques.
+test = np.array([[[0.4],[0.5]]])
 
-Solution
+prediction = model.predict(test, verbose=0)
 
-1. SQL Injection prevention using prepared statements
+print("Next Value:", round(float(prediction[0][0] * 100)))
+```
 
-Open the DVWA SQL Injection source file:
-cd /var/www/html/DVWA/vulnerabilities/sqli/source
-sudo nano low.php
+---
 
+# EXPERIMENT 10 – DATA COMPRESSION
 
-Replace the vulnerable query with:
-$stmt = mysqli_prepare(
-    $GLOBALS["___mysqli_ston"],
-    "SELECT first_name, last_name FROM users WHERE user_id = ?"
-);
+**Aim / Problem Statement:** Reduce and reconstruct the dataset using PCA.
 
-mysqli_stmt_bind_param($stmt, "s", $id);
-mysqli_stmt_execute($stmt);
+**Solution:**
+```python
+from sklearn.decomposition import PCA
 
-$result = mysqli_stmt_get_result($stmt);
+X = [
+    [1,2],
+    [2,3],
+    [3,4],
+    [4,5]
+]
 
+pca = PCA(n_components=1)
 
-2. Enable Apache security headers
-sudo a2enmod headers
-sudo nano /etc/apache2/sites-enabled/000-default.conf
+reduced = pca.fit_transform(X)
+reconstructed = pca.inverse_transform(reduced)
 
+print("Reduced Data:")
+print(reduced)
 
-Add inside the VirtualHost block:
-Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+print("Reconstructed Data:")
+print(reconstructed)
+```
 
+---
 
-sudo systemctl restart apache2
+# EXPERIMENT 11 – SAFETY ALARM
 
+**Aim / Problem Statement:** Activate the alarm unless both sensors are ON simultaneously.
 
-3. XSS prevention using output encoding
-cd /var/www/html/DVWA/vulnerabilities/xss_r/source
-sudo nano low.php
+**Solution:**
+```python
+from sklearn.linear_model import Perceptron
 
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [1,1,1,0]
 
-Replace:
-echo $_GET['name'];
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
 
+print("Output:", model.predict(X))
+```
 
-With:
-echo htmlspecialchars($_GET['name'], ENT_QUOTES, 'UTF-8');
+---
 
+# EXPERIMENT 12 – SILENT ROOM
 
-EXP4_SADL_70.pdf
- EXP4_SADL_70.pdf
+**Aim / Problem Statement:** Generate output only when both sensors are OFF.
 
+**Solution:**
+```python
+from sklearn.linear_model import Perceptron
 
-Experiment 5 – Static Code Analysis
-Problem Statement: Perform static security analysis on DVWA source code using Semgrep, PHPStan, PHPMD and PHPCS.
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [1,0,0,0]
 
-Aim: Perform static security analysis using multiple static analysis tools.
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
 
-Solution
+print("Output:", model.predict(X))
+```
 
-1. Install Semgrep
-sudo apt update
-sudo apt install python3 python3-pip python3-venv -y
+---
 
-python3 -m venv ~/semgrep-env
-source ~/semgrep-env/bin/activate
+# EXPERIMENT 13 – PROMOTION PREDICTION
 
-pip install semgrep
-semgrep --version
+**Aim / Problem Statement:** Predict employee promotion based on performance rating.
 
+**Solution:**
+```python
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-2. Run Semgrep
-cd /var/www/html/DVWA
-semgrep scan --config auto .
+X = [[1], [2], [3], [4], [5], [6]]
+y = [0,0,0,1,1,1]
 
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(4,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
 
-3. Install PHPStan
-sudo apt install composer -y
+model.fit(X, y)
 
-composer global require phpstan/phpstan
+print("Output:", model.predict(X))
+```
 
-~/.config/composer/vendor/bin/phpstan --version
+---
 
+# EXPERIMENT 14 – LOAN APPROVAL
 
-4. Run PHPStan
-cd /var/www/html/DVWA
+**Aim / Problem Statement:** Predict loan approval using monthly income.
 
-~/.config/composer/vendor/bin/phpstan analyse /var/www/html/DVWA
+**Solution:**
+```python
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
+X = [[10000], [15000], [20000], [30000], [40000], [50000]]
+y = [0,0,0,1,1,1]
 
-5. Install PHPMD
-composer global require phpmd/phpmd
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(4,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
 
-~/.config/composer/vendor/bin/phpmd --version
+model.fit(X, y)
 
+print("Output:", model.predict(X))
+```
 
-6. Run PHPMD
-cd /var/www/html/DVWA
+---
 
-~/.config/composer/vendor/bin/phpmd . text cleancode,codesize,controversial,design,naming
+# EXPERIMENT 15 – PLACEMENT ELIGIBILITY
 
+**Aim / Problem Statement:** Predict placement eligibility using CGPA.
 
-7. Install PHPCS
-composer global require squizlabs/php_codesniffer
+**Solution:**
+```python
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-phpcs --version
+X = [[4], [5], [6], [7], [8], [9]]
+y = [0,0,0,1,1,1]
 
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(4,),
+        solver='lbfgs',
+        max_iter=5000,
+        random_state=42
+    )
+)
 
-8. Run PHPCS
-cd /var/www/html/DVWA
+model.fit(X, y)
 
-~/.config/composer/vendor/bin/phpcs --standard=PSR12 /var/www/html/DVWA
+print("Output:", model.predict(X))
+```
 
+---
 
-EXP5_SADL_70 2.pdf
+# EXPERIMENT 16 – SCHOLARSHIP SELECTION
 
-Experiment 7 – Vulnerability Assessment Using Static and Dynamic Analysis
-Problem Statement: Conduct vulnerability assessment using static and dynamic analysis and prepare remediation reports based on OWASP Top 10.
+**Aim / Problem Statement:** Predict scholarship selection using academic score.
 
-Aim: Conduct vulnerability assessment of web applications using static and dynamic analysis techniques.
+**Solution:**
+```python
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-Solution
+X = [[40], [50], [60], [70], [80], [90]]
+y = [0,0,0,1,1,1]
 
-1. Static analysis
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(
+        loss='perceptron',
+        max_iter=5000,
+        tol=None,
+        random_state=42
+    )
+)
 
-Open the DVWA source directory:
-cd /var/www/html/DVWA
+model.fit(X, y)
 
+print("Output:", model.predict(X))
+```
 
-Run the static analysis tools:
-semgrep scan --config auto .
+---
 
+# EXPERIMENT 17 – IMAGE PROCESSING
 
-~/.config/composer/vendor/bin/phpstan analyse /var/www/html/DVWA
+**Aim / Problem Statement:** Apply convolution on the given matrix using a 3x3 filter of ones.
 
+**Solution:**
+```python
+image = [
+    [2,1,0],
+    [1,3,2],
+    [0,2,4]
+]
 
-~/.config/composer/vendor/bin/phpmd . text cleancode,codesize,controversial,design,naming
+filter = [
+    [1,1,1],
+    [1,1,1],
+    [1,1,1]
+]
 
+result = 0
 
-~/.config/composer/vendor/bin/phpcs --standard=PSR12 /var/www/html/DVWA
+for i in range(3):
+    for j in range(3):
+        result = result + image[i][j] * filter[i][j]
 
+print("Convolution Output:", result)
+```
 
-2. Dynamic analysis using OWASP ZAP
-1. Open OWASP ZAP.
-2. Open the browser configured with the ZAP proxy.
-3. Set proxy address to 127.0.0.1 and port 8080.
-4. Open the local DVWA application.
-5. Use ZAP to crawl the application.
-6. Start an automated scan against the local DVWA URL.
-7. Review the alerts and risk levels.
-3. Dynamic analysis using Burp Suite
-1. Open Burp Suite.
-2. Open Proxy → Intercept.
-3. Configure browser proxy as 127.0.0.1:8080.
-4. Open DVWA.
-5. Intercept a request.
-6. Inspec***** parameters and response.
-7. Use Repeater to manually test requests against your local DVWA instance.
-4. Prepare remediation report
+---
 
-Include:
-- Vulnerability name
-- Location
-- Severity
-- OWASP Top 10 category
-- Description
-- Recommended solution
-- Verification of the fix
-EXP7_SAD_70.pdf
+# EXPERIMENT 18 – PRODUCTION FORECAST
 
-Experiment 8 – Role-Based Authentication and Access Control
-Problem Statement: Develop a role-based authentication and access control system for a Gym Management System.
+**Aim / Problem Statement:** Given the sequence 5,10,15,20,25 predict the next value.
 
-Aim: Develop role-based authentication and access control system.
+**Solution:**
+```python
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense
 
-Solution
+data = np.array([5,10,15,20,25], dtype='float32') / 100
 
-1. Create database and tables
-CREATE DATABASE gym_management;
-USE gym_management;
+X = []
+y = []
 
+for i in range(3):
+    X.append(data[i:i+2])
+    y.append(data[i+2])
 
-The experiment uses these tables and fields:
-roles:
-id, role_name
+X = np.array(X).reshape(3,2,1)
+y = np.array(y)
 
-users:
-id, username, password_hash, role_id
+model = Sequential([
+    SimpleRNN(8, input_shape=(2,1)),
+    Dense(1)
+])
 
-members:
-id, user_id, name, phone, membership_type
+model.compile(optimizer='adam', loss='mse')
+model.fit(X, y, epochs=500, verbose=0)
 
-memberships:
-id, member_id, start_date, end_date, status
+test = np.array([[[0.2],[0.25]]])
 
+prediction = model.predict(test, verbose=0)
 
-Roles:
-Gym Manager
-Trainer
-Receptionist
-Member
+print("Next Value:", round(float(prediction[0][0] * 100)))
+```
 
+---
 
-2. Create login PHP code
-<?php
-session_start();
+# EXPERIMENT 19 – FEATURE REDUCTION
 
-$conn = new mysqli("localhost", "root", "", "gym_management");
+**Aim / Problem Statement:** Reduce Height and Weight data to one dimension.
 
-$username = $_POST["username"];
-$password = $_POST["password"];
+**Solution:**
+```python
+from sklearn.decomposition import PCA
 
-$stmt = $conn->prepare(
-    "SELECT users.id, users.username, users.password_hash, roles.role_name
-     FROM users
-     JOIN roles ON users.role_id = roles.id
-     WHERE users.username = ?"
-);
+X = [
+    [150,50],
+    [155,55],
+    [160,60],
+    [165,65]
+]
 
-$stmt->bind_param("s", $username);
-$stmt->execute();
+pca = PCA(n_components=1)
 
-$result = $stmt->get_result();
+reduced = pca.fit_transform(X)
 
-if ($result->num_rows === 1) {
-
-    $user = $result->fetch_assoc();
-
-    if (password_verify($password, $user["password_hash"])) {
-
-        session_regenerate_id(true);
-
-        $_SESSION["user_id"] = $user["id"];
-        $_SESSION["username"] = $user["username"];
-        $_SESSION["role"] = $user["role_name"];
-
-        header("Location: dashboard.php");
-        exit();
-
-    } else {
-        $error = "Invalid username or password.";
-    }
-
-} else {
-    $error = "Invalid username or password.";
-}
-?>
-
-
-3. Password hashing – setup.php
-<?php
-
-$hash = password_hash($password, PASSWORD_DEFAULT);
-
-$insert = $conn->prepare(
-    "INSERT INTO users (username, password_hash, role_id)
-     VALUES (?, ?, ?)"
-);
-
-$insert->bind_param("ssi", $username, $hash, $role_id);
-$insert->execute();
-
-?>
-
-
-4. Role-based access control – dashboard.php
-<?php
-session_start();
-
-if (!isset($_SESSION["role"])) {
-    header("Location: login.php");
-    exit();
-}
-
-$role = $_SESSION["role"];
-
-if ($role == "Gym Manager") {
-    echo "Manager Dashboard";
-}
-elseif ($role == "Trainer") {
-    echo "Trainer Dashboard";
-}
-elseif ($role == "Receptionist") {
-    echo "Receptionist Dashboard";
-}
-elseif ($role == "Member") {
-    echo "Member Dashboard";
-}
-else {
-    http_response_code(403);
-    echo "403 - Access Denied";
-}
-?>
-
-
-5. Role permissions
-Role	Permissions
-Gym Manager	Manage users and members
-Trainer	View member information
-Receptionist	Register and view members
-Member	View own membership information
-
-6. Verify database
-SHOW TABLES;
-
-DESCRIBE roles;
-DESCRIBE users;
-DESCRIBE members;
-DESCRIBE memberships;
+print("Reduced Data:")
+print(reduced)
+```
